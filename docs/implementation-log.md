@@ -1,0 +1,8 @@
+# Implementation log
+
+- Windows 11 Pro x64 build 26300, WinGet 1.30.320, Windows Terminal 1.25.3131.0. Default distro is Ubuntu on WSL2.
+- PowerShell 7.7.1 Core verified in a new default Terminal tab. Previous default was Windows PowerShell. Timestamped Terminal settings backup confirmed outside Git.
+- PowerShell noninteractive startup before customization (ms): 498, 412, 402, 403, 391. Median 403. Interactive latency unmeasured.
+- Chosen deployment strategy: copy after diff and timestamped backup. Portable dotfiles foundation moved ahead of prompt customization.
+- Pending: profile merge, Terminal pane acceptance check, theme selection and remaining implementation phases. No Mac tests performed.
+- PowerShell 7 profile deployed. Fresh-tab tests passed for ll and gs; live profile matched the repo source.

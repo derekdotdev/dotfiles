@@ -8,6 +8,18 @@
     { "id": "JesseDuffield.lazygit", "command": "lazygit", "verifiedVersion": "0.67.0" },
     { "id": "dandavison.delta", "command": "delta", "verifiedVersion": "0.23.0" },
     { "id": "jqlang.jq", "command": "jq", "verifiedVersion": "1.8.2" },
-    { "id": "dbrgn.tealdeer", "command": "tldr", "verifiedVersion": "1.9.1" }
+    { "id": "dbrgn.tealdeer", "command": "tldr", "verifiedVersion": "1.9.1" },
+    { "id": "junegunn.fzf", "command": "fzf", "verifiedVersion": "0.75.0" },
+    { "id": "BurntSushi.ripgrep.MSVC", "command": "rg", "verifiedVersion": "16.0.0" },
+    { "id": "Git.Git", "command": "git", "verifiedVersion": "2.56.1.windows.2" },
+    { "id": "Microsoft.PowerShell", "command": "pwsh", "verifiedVersion": "7.7.1" },
+    { "id": "JanDeDobbeleer.OhMyPosh", "command": "oh-my-posh", "verifiedVersion": "33.4.2", "versionArgument": "version" },
+    { "id": "ajeetdsouza.zoxide", "command": "zoxide", "verifiedVersion": "0.11.0" }
+  ],
+  "windowsTerminal": {"id": "Microsoft.WindowsTerminal", "verifiedVersion": "1.25.3131.0"},
+  "modules": [
+    { "name": "PSReadLine", "verifiedVersion": "2.4.5" },
+    { "name": "PSFzf", "verifiedVersion": "2.7.12" },
+    { "name": "Terminal-Icons", "verifiedVersion": "0.11.0" }
   ]
 }

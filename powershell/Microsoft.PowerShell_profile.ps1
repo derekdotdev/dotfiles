@@ -12,6 +12,10 @@ if ((Test-Path -LiteralPath $promptTheme) -and (Get-Command oh-my-posh -ErrorAct
 # Interactive console editing and fuzzy search
 if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected -and
     [Environment]::GetCommandLineArgs() -notcontains '-NonInteractive') {
+    if (Get-Command zoxide -CommandType Application -ErrorAction SilentlyContinue) {
+        Invoke-Expression (& { zoxide init powershell | Out-String })
+    }
+
     if (Get-Module -ListAvailable -Name PSReadLine) {
         Import-Module PSReadLine
         Set-PSReadLineOption -EditMode Emacs -PredictionSource History -PredictionViewStyle InlineView

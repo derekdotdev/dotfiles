@@ -1,0 +1,12 @@
+# Shared personal CLI tools for macOS and Linux (including WSL2).
+brew "fzf"
+brew "zoxide"
+brew "just"
+brew "ripgrep"
+brew "fd"
+brew "bat"
+brew "eza"
+brew "lazygit"
+brew "git-delta"
+brew "tealdeer"
+brew "jq"

@@ -55,3 +55,22 @@ function gw {
         $env:JAVA_HOME = $previousJavaHome
     }
 }
+
+# Use the configured Android SDK or the standard Android Studio location.
+if (-not (Get-Command adb -CommandType Application -ErrorAction SilentlyContinue)) {
+    $androidSdk = if ($env:ANDROID_HOME) {
+        $env:ANDROID_HOME
+    } elseif ($IsWindows) {
+        Join-Path $env:LOCALAPPDATA 'Android/Sdk'
+    } elseif ($IsMacOS) {
+        Join-Path $HOME 'Library/Android/sdk'
+    }
+
+    if ($androidSdk) {
+        $platformTools = Join-Path $androidSdk 'platform-tools'
+        $adbName = if ($IsWindows) { 'adb.exe' } else { 'adb' }
+        if (Test-Path -LiteralPath (Join-Path $platformTools $adbName) -PathType Leaf) {
+            $env:PATH += [IO.Path]::PathSeparator + $platformTools
+        }
+    }
+}

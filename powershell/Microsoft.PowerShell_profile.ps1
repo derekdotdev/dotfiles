@@ -16,6 +16,10 @@ if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected -and
         Invoke-Expression (& { zoxide init powershell | Out-String })
     }
 
+    if (Get-Module -ListAvailable -Name Terminal-Icons) {
+        Import-Module Terminal-Icons
+    }
+
     if (Get-Module -ListAvailable -Name PSReadLine) {
         Import-Module PSReadLine
         Set-PSReadLineOption -EditMode Emacs -PredictionSource History -PredictionViewStyle InlineView

@@ -54,3 +54,25 @@ just @justArgs --list
 Preview a command with `just @justArgs --dry-run test`. Inspect a recipe definition with `just @justArgs --show test-module`. Use `--list` for the recipes available in your checkout.
 
 For a team project with its own checked-in root justfile, run `just --list` from the project root and invoke one of its listed recipes directly.
+
+## Lazygit: stage one hunk
+
+Run `lazygit` from the repository. A hunk is a group of nearby changed lines.
+
+| Focus | Key | Action |
+| --- | --- | --- |
+| Files panel | Enter | Open the selected file and focus its diff. Space here in the Files panel stages or unstages the whole file. |
+| Diff pane | a | Toggle line and hunk selection. Highlight the hunk you want. |
+| Diff pane | Left / Right | Move to the previous or next hunk. |
+| Diff pane | Space | Stage the highlighted change. |
+| Any panel | ? | Show the keys for the focused panel. |
+
+Practice with two separate changes in one file: stage the first hunk, leave the second alone, then quit with `q`. In the shell, check what would go into your next commit:
+
+```powershell
+git status --short
+git --no-pager diff --cached
+git --no-pager diff
+```
+
+For a tracked file, `MM notes.txt` means it has both staged and unstaged modifications. The cached diff shows the staged hunk; the final diff shows the change still in the working tree.

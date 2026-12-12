@@ -9,3 +9,15 @@
 - Windows prompt verified in a fresh PowerShell 7 tab: Oh My Posh 33.4.2, JetBrainsMono Nerd Font Mono, Git branch glyph and gs working. Median noninteractive startup rose from 403 ms to 595 ms across five launches (+192 ms).
 - Follow up on line endings: explain index vs. working-tree endings, inspect Windows core.autocrlf and editor settings, and decide whether the current .gitattributes policy needs adjustment for Windows/macOS.
 - Just 1.59.0 on native Windows: the Android test recipe ran :shared:testAndroidHostTest successfully in 2 seconds (exit 0). A disposable gradlew.bat returned 7, and Just propagated exit 7 to PowerShell. WSL and macOS recipe tests remain pending.
+
+## Resume checkpoint after 051f24c
+
+The module recipe is already committed as 051f24c. Windows Just 1.59.0 passed the nested-module single-argument fixture, rejected malformed input before invoking Gradle, and ran the real LTLUV :shared:testAndroidHostTest task with exit 0 (user verified). Personal recipes live in just/examples. No project files or shell functions are needed for this workflow.
+
+- Phases 0–4: Windows inventory, PowerShell 7 default, prompt, keyboard shortcuts, navigation, Android helpers and core tool installations are established. The earlier pending profile/theme note is historical. Remaining acceptance items include the Terminal split-pane check, final timings and end-to-end bootstrap validation. The package inventory still needs the earlier foundational tools for reproduction. Keep existing Zsh configuration private and untouched.
+- Phase 5: Ubuntu WSL2 passed just/tests/android-unix.sh with native Just 1.45.0 from a temporary extraction of Ubuntu package 1.45.0-1. Recipe discovery, dry run, nested module argument handling, malformed input rejection before wrapper invocation, and exact failure exit 7 passed. The real Android task was verified on Windows with Just 1.59.0. WSL used a fixture; macOS remains untested. Next: add a read-only doctor recipe and distinguish required build tools from optional device tools. Defer additional recipes until a concrete need arises.
+- Phase 6, next: inspect only relevant Git settings, test delta and lazygit in a disposable repository, then review the proposed config before applying it.
+- Phase 7: finish repeatable package/bootstrap manifests, dry-run, backup/rollback and sanitized macOS/WSL templates. The local repository and copy-with-backup strategy already exist.
+- Phase 8: verify current native OpenCode installation and provider support, obtain approval for interactive ChatGPT authentication, then verify a harmless session. No credential copying.
+- Phase 9: review Matt Pocock's skills at a pinned revision; obtain approval for the set, install in OpenCode user scope, record the manifest and verify discovery.
+- Phase 10: finish platform-specific acceptance, cheat sheet, practice plan and final report. Backlog: optional tools, line-ending policy review and extra recipes beyond demonstrated needs.

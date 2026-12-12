@@ -76,3 +76,29 @@ git --no-pager diff
 ```
 
 For a tracked file, `MM notes.txt` means it has both staged and unstaged modifications. The cached diff shows the staged hunk; the final diff shows the change still in the working tree.
+
+## PowerShell shortcuts
+
+| Shortcut | Example | What it does |
+| --- | --- | --- |
+| `gs` | `gs --short --branch` | Show Git status. |
+| `gd` | `gd -- docs/cheatsheet.md` | Review unstaged edits, optionally for one path. |
+| `gds` | `gds --stat` | Review the staged diff or its summary. |
+| `glog` | `glog -8` | Show recent commits as a compact graph. |
+| `lg` | `lg` | Open lazygit in the current repository. |
+| `etree` | `etree docs` | Browse a two-level directory tree. |
+
+### Git shortcuts shared with Zsh
+
+| Shortcut | Runs |
+| --- | --- |
+| `gaa` | `git add --all` (stage additions, modifications and deletions) |
+| `gcm 'Message here'` | `git commit -m 'Message here'` |
+| `gst` / `gsp` | `git stash` / `git stash pop` |
+| `gco <branch>` / `gcb <new-branch>` | `git checkout` / `git checkout -b` |
+| `gcp <commit>` | `git cherry-pick <commit>` |
+| `gb` / `gbd <branch>` | List branches / delete a merged branch |
+| `gbforce <branch>` | Force-delete a local branch, including unmerged work; Zsh spelling is `gbD` |
+| `gp` / `gpom` | `git pull` / `git push origin main` |
+
+PowerShell shortcut names are case-insensitive. Use `gbforce` explicitly for force deletion. The Git aliases `gcm` and `gp` shadow PowerShell shorthand for `Get-Command` and `Get-ItemProperty`; use those full cmdlet names when needed.

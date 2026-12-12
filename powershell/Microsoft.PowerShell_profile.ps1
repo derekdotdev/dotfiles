@@ -1,5 +1,28 @@
 Set-Alias -Name ll -Value Get-ChildItem
 
+Set-Alias -Name lg -Value lazygit
+
+function gd { git diff @args }
+function gds { git diff --cached @args }
+function glog { git log --oneline --decorate --graph @args }
+function etree { eza --tree --level=2 @args }
+
+function gaa { git add --all @args }
+function Invoke-GitCommitMessage { git commit -m @args }
+function Invoke-GitPull { git pull @args }
+Set-Alias -Name gcm -Value Invoke-GitCommitMessage -Force
+Set-Alias -Name gp -Value Invoke-GitPull -Force
+
+function gst { git stash @args }
+function gsp { git stash pop @args }
+function gco { git checkout @args }
+function gcb { git checkout -b @args }
+function gcp { git cherry-pick @args }
+function gpom { git push origin main @args }
+function gb { git branch @args }
+function gbd { git branch -d @args }
+function gbforce { git branch -D @args }
+
 function gs {
     git status @args
 }

@@ -1,14 +1,29 @@
 #requires -Version 7.0
 # Inventory mode: emit one object per manifest entry. No installs or upgrades.
-$manifestPath = Join-Path $PSScriptRoot '../packages/windows-packages.json'
+param(
+    [switch]$Plan,
+    [string]$ManifestPath = (Join-Path $PSScriptRoot '../packages/windows-packages.json')
+)
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -ErrorAction Stop |
     ConvertFrom-Json -ErrorAction Stop
 
-function New-InventoryRow($name, $verified, $actual, $status) {
+function New-InventoryRow($name, $verified, $actual, $status, $source, $id) {
     if ($actual) {
         $status = if ($actual -eq $verified) { 'Matches' } else { 'Version differs' }
     }
-    [pscustomobject]@{ Command = $name; Verified = $verified; Detected = $actual; Status = $status }
+    $row = [ordered]@{ Command = $name; Verified = $verified; Detected = $actual; Status = $status }
+    if ($Plan) {
+        $row['Action'] = switch ($status) {
+            'Matches'                { 'Skip' }
+            'Module missing'         { 'Install' }
+            'Not installed for user' { 'Install' }
+            'Missing from PATH'      { 'Check installation and PATH' }
+            default                  { 'Review' }
+        }
+        $row['Source'] = $source
+        $row['Package'] = $id
+    }
+    [pscustomobject]$row
 }
 
 foreach ($package in $manifest.packages) {
@@ -35,7 +50,7 @@ foreach ($package in $manifest.packages) {
             }
         }
     }
-    New-InventoryRow $package.command $package.verifiedVersion $actual $status
+    New-InventoryRow $package.command $package.verifiedVersion $actual $status $manifest.source $package.id
 }
 
 # Query AppX in Windows PowerShell, where the inbox Appx module runs natively.
@@ -44,10 +59,10 @@ $terminalVersion = & powershell.exe -NoProfile -NonInteractive -Command {
     (Get-AppxPackage -Name Microsoft.WindowsTerminal).Version
 }
 $terminalStatus = if ($LASTEXITCODE -eq 0) { 'Not installed for user' } else { 'Version check failed' }
-New-InventoryRow 'Windows Terminal' $manifest.windowsTerminal.verifiedVersion $terminalVersion $terminalStatus
+New-InventoryRow 'Windows Terminal' $manifest.windowsTerminal.verifiedVersion $terminalVersion $terminalStatus $manifest.source $manifest.windowsTerminal.id
 
 foreach ($entry in $manifest.modules) {
     $module = Get-Module -ListAvailable -Name $entry.name |
         Sort-Object Version -Descending | Select-Object -First 1
-    New-InventoryRow $entry.name $entry.verifiedVersion ($module.Version -as [string]) 'Module missing'
+    New-InventoryRow $entry.name $entry.verifiedVersion ($module.Version -as [string]) 'Module missing' 'PSGallery' $entry.name
 }

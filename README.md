@@ -4,6 +4,10 @@ Portable configuration for Windows PowerShell and macOS Zsh. Edit the tracked so
 
 PowerShell, Zsh and terminal settings will be added as they are reviewed. macOS deployment is pending validation on a Mac.
 
+## Bootstrap
+
+See [setup and rollback](docs/setup.md) for the Windows package inventory, the shared macOS/Linux Brewfile, and Oh My Zsh setup.
+
 ## Android Just reference
 
 Use `just/examples/android.just` from dotfiles with explicit `--justfile` and `--working-directory` arguments. From a project root in PowerShell:

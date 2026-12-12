@@ -1,0 +1,13 @@
+{
+  "source": "winget",
+  "packages": [
+    { "id": "Casey.Just", "command": "just", "verifiedVersion": "1.59.0" },
+    { "id": "sharkdp.fd", "command": "fd", "verifiedVersion": "10.5.2" },
+    { "id": "sharkdp.bat", "command": "bat", "verifiedVersion": "0.27.0" },
+    { "id": "eza-community.eza", "command": "eza", "verifiedVersion": "0.23.5" },
+    { "id": "JesseDuffield.lazygit", "command": "lazygit", "verifiedVersion": "0.67.0" },
+    { "id": "dandavison.delta", "command": "delta", "verifiedVersion": "0.23.0" },
+    { "id": "jqlang.jq", "command": "jq", "verifiedVersion": "1.8.2" },
+    { "id": "dbrgn.tealdeer", "command": "tldr", "verifiedVersion": "1.9.1" }
+  ]
+}

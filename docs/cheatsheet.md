@@ -32,3 +32,25 @@ Search Kotlin filenames and preview the selected file before opening it:
 ```powershell
 fd --type f -e kt | fzf --preview 'bat --color=always --style=numbers -- {}'
 ```
+
+## Just recipes for LTLUV
+
+From native PowerShell, select the dotfiles recipe file and the LTLUV working directory once per tab. Just will run Gradle against that project even if you subsequently change directory.
+
+```powershell
+z ltluv
+$justArgs = @('--justfile', "$HOME/dotfiles/just/examples/android.just", '--working-directory', "$PWD")
+just @justArgs --list
+```
+
+| Command | Use it to |
+| --- | --- |
+| `just @justArgs doctor` | Inspect Git, Gradle/JVM, SDK configuration and optional ADB availability. |
+| `just @justArgs build` | Build LTLUV's debug APK. |
+| `just @justArgs test` | Run the shared module's Android host tests. |
+| `just @justArgs modules` | List the Gradle projects and find their module paths. |
+| `just @justArgs test-module ':shared'` | Test a KMP module exposing the Gradle task `testAndroidHostTest`. Nested paths such as `:feature:music` work when that module exists. |
+
+Preview a command with `just @justArgs --dry-run test`. Inspect a recipe definition with `just @justArgs --show test-module`. Use `--list` for the recipes available in your checkout.
+
+For a team project with its own checked-in root justfile, run `just --list` from the project root and invoke one of its listed recipes directly.

@@ -15,3 +15,5 @@ just --justfile "$HOME/dotfiles/just/examples/android.just" --working-directory 
 The module recipe targets Kotlin Multiplatform modules exposing the Gradle task `testAndroidHostTest`. A nested path such as `:feature:music` selects that module's task. Verify actual tasks before adapting the example to another project.
 
 For team adoption, pilot an adapted project-root `justfile` in an approved repository, pin and document the tested Just version, and run harmless cross-platform smoke tests. Include the Windows launcher and adjust its path if the example moves. Gather feedback and obtain team approval before committing. The Gradle wrapper remains the normal build entry point. No CI changes are required.
+
+When adding, renaming, or removing a public recipe in `just/examples/android.just`, update its example in [the Just cheat sheet](docs/cheatsheet.md#just-recipes-for-ltluv) in the same commit. Compare the recipe names with `just --justfile just/examples/android.just --list` during review.

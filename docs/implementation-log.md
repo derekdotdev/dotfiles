@@ -21,3 +21,4 @@ The module recipe is already committed as 051f24c. Windows Just 1.59.0 passed th
 - Phase 8: verify current native OpenCode installation and provider support, obtain approval for interactive ChatGPT authentication, then verify a harmless session. No credential copying.
 - Phase 9: review Matt Pocock's skills at a pinned revision; obtain approval for the set, install in OpenCode user scope, record the manifest and verify discovery.
 - Phase 10: finish platform-specific acceptance, cheat sheet, practice plan and final report. Backlog: optional tools, line-ending policy review and extra recipes beyond demonstrated needs.
+- Phase 5 checkpoint: doctor passed on native Windows against LTLUV (exit 0). The Unix SDK helper passed a disposable fixture check. Full doctor execution on macOS remains untested. Recipe examples and the same-commit cheat-sheet rule are documented. Next: Phase 6 Git workflow validation in a disposable repository.

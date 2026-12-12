@@ -1,9 +1,53 @@
 #requires -Version 7.0
-# Inventory mode: emit one object per manifest entry. No installs or upgrades.
+# Default: inventory. Use -Plan to preview and -Install to apply missing packages.
+[CmdletBinding(DefaultParameterSetName = 'Inventory')]
 param(
-    [switch]$Plan,
+    [Parameter(ParameterSetName = 'Plan')][switch]$Plan,
+    [Parameter(ParameterSetName = 'Install')][switch]$Install,
     [string]$ManifestPath = (Join-Path $PSScriptRoot '../packages/windows-packages.json')
 )
+if ($Install) {
+    $rows = @(& $PSCommandPath -Plan -ManifestPath $ManifestPath)
+    foreach ($row in $rows) {
+        $result = 'Skipped'
+        $detail = $row.Status
+        try {
+            $action = $row.Action
+            if ($action -eq 'Check installation and PATH') {
+                # WinGet distinguishes a missing package from a failed inventory query.
+                & winget list --exact --id $row.Package --source winget | Out-Host
+                $code = $LASTEXITCODE
+                if ($code -eq -1978335212) { # 0x8A150014: no matching package
+                    $action = 'Install'
+                } elseif ($code -eq 0) {
+                    $detail = 'Installed according to WinGet; check PATH in a fresh shell'
+                } else {
+                    throw "WinGet inventory returned $code"
+                }
+            }
+            if ($action -eq 'Install') {
+                if ($row.Source -eq 'PSGallery') {
+                    Install-Module -Name $row.Package -Scope CurrentUser -Repository PSGallery -ErrorAction Stop
+                } elseif ($row.Source -eq 'winget') {
+                    & winget install --exact --id $row.Package --source winget --no-upgrade | Out-Host
+                    if ($LASTEXITCODE -ne 0) { throw "WinGet install returned $LASTEXITCODE" }
+                } else {
+                    throw "Unknown package source: $($row.Source)"
+                }
+                $result = 'Installed'
+                $detail = 'Installer succeeded; rerun inventory in a fresh shell'
+            } elseif ($action -ne 'Skip') {
+                $result = 'Review'
+            }
+        } catch {
+            $result = 'Failed'
+            $detail = $_.Exception.Message
+        }
+        [pscustomobject]@{ Command = $row.Command; Result = $result; Detail = $detail }
+    }
+    return
+}
+
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -ErrorAction Stop |
     ConvertFrom-Json -ErrorAction Stop
 

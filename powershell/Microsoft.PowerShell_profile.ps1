@@ -34,3 +34,24 @@ if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected -and
         }
     }
 }
+
+function gw {
+    $wrapper = if ($IsWindows) { '.\gradlew.bat' } else { './gradlew' }
+    if (-not (Test-Path -LiteralPath $wrapper -PathType Leaf)) {
+        throw 'Run gw from the project directory containing the Gradle wrapper.'
+    }
+
+    $previousJavaHome = $env:JAVA_HOME
+    try {
+        if ($IsWindows -and -not $env:JAVA_HOME -and -not (Get-Command java -CommandType Application -ErrorAction SilentlyContinue)) {
+            $studioJdk = Join-Path $env:ProgramFiles 'Android\Android Studio\jbr'
+            if (Test-Path -LiteralPath "$studioJdk\bin\java.exe") {
+                $env:JAVA_HOME = $studioJdk
+            }
+        }
+        & $wrapper @args
+    }
+    finally {
+        $env:JAVA_HOME = $previousJavaHome
+    }
+}

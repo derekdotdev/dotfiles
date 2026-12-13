@@ -27,14 +27,14 @@ function gs {
     git status @args
 }
 
-$promptTheme = Join-Path $HOME 'dotfiles/oh-my-posh/theme.omp.json'
-if ((Test-Path -LiteralPath $promptTheme) -and (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
-    oh-my-posh init pwsh --config $promptTheme | Invoke-Expression
-}
-
 # Interactive console editing and fuzzy search
 if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected -and
     [Environment]::GetCommandLineArgs() -notcontains '-NonInteractive') {
+    $promptTheme = Join-Path $HOME 'dotfiles/oh-my-posh/theme.omp.json'
+    if ((Test-Path -LiteralPath $promptTheme) -and (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
+        oh-my-posh init pwsh --config $promptTheme | Invoke-Expression
+    }
+
     if (Get-Command zoxide -CommandType Application -ErrorAction SilentlyContinue) {
         Invoke-Expression (& { zoxide init powershell | Out-String })
     }

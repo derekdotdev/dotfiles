@@ -16,7 +16,8 @@ Resume from the repository's actual git status and log. At checkpoint preparatio
 - [x] Measure final noninteractive startup. Median 442 ms after moving prompt initialization into the interactive guard; original baseline 403 ms. Interactive profile load reported 2122 ms. A separate profile-body diagnostic measured 1719 ms; Terminal-Icons (650 ms), prompt initialization (435 ms), and PSFzf import (238 ms) were the largest measured components. Further tuning is backlog.
 - [ ] Confirm PowerShell and Ubuntu open side by side and existing WSL prompt/plugins remain functional.
 - [ ] Verify effective final keybindings in a fresh tab and complete missing cheat-sheet entries.
-- [ ] Implement and validate repeatable profile/config/Terminal deployment with preview, backups and rollback. Current package bootstrap alone does not reproduce the full desktop.
+- [x] Validate profile and OpenCode configuration creation/skip deployment with preview and creation-rollback records. Windows fixture passed. Differing live files still require manual merge and backed-up replacement.
+- [ ] Capture and validate a portable Windows Terminal merge for default shell and font.
 - [ ] Review tracked content for secrets and local paths, then inspect the final staged diff. Keep the private WSL .zshrc and its GitLab credential outside tracked configuration.
 - [ ] Explain and decide the line-ending follow-up before any normalization.
 - [ ] Record actual versions, tested platforms, unresolved limitations and rollback in a final report.
@@ -27,4 +28,4 @@ Homebrew installation, Linux formula migration and WSL shell changes were explic
 
 ## Next action
 
-Implement and test repeatable Windows configuration deployment with preview, timestamped backups and rollback. Interactive startup attribution is recorded; further tuning is backlog. Keep this file current whenever the next action changes. Optional tools and extra recipes remain backlog items.
+Capture the chosen Windows Terminal default-shell and font preferences as a portable merge, with preview and backup. Profile/OpenCode creation deployment is validated; differing files still require manual merge. Keep this file current whenever the next action changes. Optional tools and extra recipes remain backlog items.

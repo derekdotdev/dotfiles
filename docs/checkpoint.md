@@ -13,7 +13,7 @@ Resume from the repository's actual git status and log. At checkpoint preparatio
 ## Remaining Windows acceptance
 
 - [x] Repeat inventory/plan and isolated Windows bootstrap fixture checks. All 18 entries skipped; fixtures passed.
-- [x] Measure final noninteractive startup. Median 442 ms after moving prompt initialization into the interactive guard; original baseline 403 ms. Interactive profile load reported 2122 ms and still needs attribution.
+- [x] Measure final noninteractive startup. Median 442 ms after moving prompt initialization into the interactive guard; original baseline 403 ms. Interactive profile load reported 2122 ms. A separate profile-body diagnostic measured 1719 ms; Terminal-Icons (650 ms), prompt initialization (435 ms), and PSFzf import (238 ms) were the largest measured components. Further tuning is backlog.
 - [ ] Confirm PowerShell and Ubuntu open side by side and existing WSL prompt/plugins remain functional.
 - [ ] Verify effective final keybindings in a fresh tab and complete missing cheat-sheet entries.
 - [ ] Implement and validate repeatable profile/config/Terminal deployment with preview, backups and rollback. Current package bootstrap alone does not reproduce the full desktop.
@@ -27,4 +27,4 @@ Homebrew installation, Linux formula migration and WSL shell changes were explic
 
 ## Next action
 
-Attribute interactive startup time, then address repeatable configuration deployment in a small reviewed change. Keep this file current whenever the next action changes. Optional tools and extra recipes remain backlog items.
+Implement and test repeatable Windows configuration deployment with preview, timestamped backups and rollback. Interactive startup attribution is recorded; further tuning is backlog. Keep this file current whenever the next action changes. Optional tools and extra recipes remain backlog items.
